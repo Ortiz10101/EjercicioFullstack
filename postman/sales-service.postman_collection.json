@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "POS - Sales Service",
+    "description": "Coleccion Postman para registrar y consultar ventas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Crear venta",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"productoId\": 1,\n      \"cantidad\": 2\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{salesBaseUrl}}/api/ventas",
+          "host": [
+            "{{salesBaseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ventas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener venta por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{salesBaseUrl}}/api/ventas/{{ventaId}}",
+          "host": [
+            "{{salesBaseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ventas",
+            "{{ventaId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "salesBaseUrl",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "ventaId",
+      "value": "1"
+    }
+  ]
+}
